@@ -11,7 +11,7 @@ Quatro jogos independentes em português para a **Samsung Galaxy Fit3 (SM-R390)*
 
 - **Fusão 2048** — deslize para juntar blocos iguais até chegar a 2048. O tabuleiro e o recorde ficam salvos.
 - **Jogo da Velha** — jogue em dupla na mesma pulseira ou contra a CPU em três níveis de dificuldade.
-- **Inferno** — demo original em primeira pessoa com uma fase. Explore a oficina, encontre a chave e alcance o portal. O arquivo se chama `doom.f3x`, mas o jogo usa mapas e arte próprios e não precisa de WAD.
+- **Inferno — inspirado em DOOM** — nasceu da brincadeira “Será que roda DOOM na Galaxy Fit3?”. Explore a oficina, encontre a chave e alcance o portal. Baixe `doom.f3x` e procure **Inferno** no Hub. É uma demo de uma fase com código, mapa e arte próprios, não um port do DOOM original.
 - **Katita** — cuide de uma calopsita cowboy em pixel art. Dê comida, banho e carinho, compre roupas e jogue Pega Milho, Voo no Deserto e Memória. O progresso é salvo com backup. Para contar o tempo com o jogo fechado, confira a data e a hora em **Menu → Ajustes → Mais → Relógio** antes de ativar a opção experimental. [Ver 12 telas da Katita](jogos/katita/telas.png).
 
 As prévias são simulações de 256 × 402 com fonte local. Os quatro pacotes passaram por testes em emulação ARM com serviços simulados. Ainda falta validar estes jogos na pulseira física.

@@ -1,6 +1,6 @@
 # Inferno · Oficina abandonada
 
-Uma demo de FPS original para mostrar na Galaxy Fit3. [doom.f3x](../../compilados/doom.f3x) é o nome do pacote; no Application Hub procure **Inferno**. É um jogo independente de uma fase, com código, cenário e arte próprios. Não executa o DOOM original e não usa WAD.
+**Inferno é um FPS inspirado em DOOM.** O projeto nasceu da brincadeira “Será que roda DOOM na Galaxy Fit3?”. Por isso, o arquivo se chama [doom.f3x](../../compilados/doom.f3x) e aparece como **Inferno** no Application Hub. É uma demo independente de uma fase, com código, cenário e arte próprios. Não executa o DOOM original e não usa WAD.
 
 | Início | Mapa |
 | --- | --- |
