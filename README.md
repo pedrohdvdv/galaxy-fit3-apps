@@ -14,7 +14,7 @@ Quatro jogos independentes em português para a **Samsung Galaxy Fit3 (SM-R390)*
 - **Inferno — inspirado em DOOM** — nasceu da brincadeira “Será que roda DOOM na Galaxy Fit3?”. Explore a oficina, encontre a chave e alcance o portal. Baixe `doom.f3x` e procure **Inferno** no Hub. É uma demo de uma fase com código, mapa e arte próprios, não um port do DOOM original.
 - **Katita** — cuide de uma calopsita cowboy em pixel art. Dê comida, banho e carinho, compre roupas e jogue Pega Milho, Voo no Deserto e Memória. O progresso é salvo com backup. Para contar o tempo com o jogo fechado, confira a data e a hora em **Menu → Ajustes → Mais → Relógio** antes de ativar a opção experimental. [Ver 12 telas da Katita](jogos/katita/telas.png).
 
-As prévias são simulações de 256 × 402 com fonte local. Os quatro pacotes passaram por testes em emulação ARM com serviços simulados. Ainda falta validar estes jogos na pulseira física.
+**Os quatro jogos da versão 1.0.0 foram validados em uma Galaxy Fit3 física.** Também passaram por testes automatizados em emulação ARM. As prévias acima são simulações de 256 × 402 com fonte local.
 
 ## Instalar pelo Android
 
@@ -58,4 +58,4 @@ Para preparar outra máquina:
 
 O empacotador e o `--check` do Toolkit verificam o formato, firmware-alvo, limites, CRC e realocações. `testes/logica.c` exercita as regras em ARM, incluindo 14.641 linhas em quatro direções, estados do jogo da velha e partidas contra o nível difícil. `testes/pulseira.py` carrega os `.f3x` gerados, realoca o código e executa as funções ARM no Unicorn com chamadas de tela, eventos, arquivos, relógio e vibração simuladas.
 
-O teste local não usa o firmware Samsung. A instalação Bluetooth, a entrega dos gestos pelo LVGL, as fontes e a vibração reais dependem de teste físico.
+Os testes automatizados não usam o firmware Samsung. A validação na pulseira foi feita separadamente.

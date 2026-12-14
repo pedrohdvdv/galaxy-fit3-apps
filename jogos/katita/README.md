@@ -44,7 +44,7 @@ O erro de gravação é exibido; nenhuma solução de software consegue garantir
 
 Por padrão, as necessidades evoluem pelo tempo de uso aberto. Fechar sempre preserva o estado salvo, inclusive o sono. Para experimentar tempo com o jogo fechado: **Menu → Ajustes → Mais → Relógio**, confira se a data/hora bate com a pulseira e toque em **Ativar**. Dormindo, a energia recupera; acordada, as necessidades diminuem. A Katita nunca morre por abandono.
 
-A chamada de RTC tem a mesma assinatura documentada em dois projetos públicos, mas **não foi verificada por nós no hardware Samsung**. Por isso, a opção começa desligada. Datas inválidas ou relógio atrasado não avançam o bichinho; saltos grandes são limitados a sete dias por abertura. Se a data não aparecer corretamente, não ative. O salvamento não depende do RTC.
+A opção de relógio (RTC) é experimental e começa desligada. Datas inválidas ou relógio atrasado não avançam o bichinho; saltos grandes são limitados a sete dias por abertura. Se a data não aparecer corretamente, não ative. O salvamento não depende do RTC.
 
 Requer **Galaxy Fit3 SM-R390 com R390XXU0AZA3**, Application Hub e carregador `.f3x` do [Fit3 Toolkit](https://github.com/yksen/fit3-toolkit). Não é um aplicativo de Wear OS.
 
@@ -54,4 +54,4 @@ Cena pixel art lógica de 128×96 ampliada exatamente 2×, com moldura western e
 
 Na raiz: `.\compilar.bat testar`. O compilador rejeita o pacote se atingir 32.000 bytes. `testes/arte_katita.py` gera os sprites e o ícone; `testes/katita.py` executa o ARM do pacote em Unicorn com firmware simulado e gera prévias.
 
-As prévias usam fonte local. Testes simulados não comprovam a instalação Bluetooth, a renderização LVGL e o comportamento de memória/flash do hardware Samsung. A verificação física continua necessária.
+Katita foi validada em uma Galaxy Fit3 física. As prévias foram geradas em simulação com fonte local.
