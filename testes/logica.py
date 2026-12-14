@@ -1,0 +1,26 @@
+"""Compila a bateria de testes para o mesmo alvo dos jogos e executa em Unicorn."""
+from pathlib import Path
+from subprocess import check_call, check_output
+from tempfile import TemporaryDirectory
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS
+from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_SP
+
+with TemporaryDirectory() as pasta:
+    elf = Path(pasta) / "testes.elf"
+    binario = elf.with_suffix(".bin")
+    check_call(["arm-none-eabi-gcc", "-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft",
+                "-ffreestanding", "-nostdlib", "-fno-builtin", "-Wall", "-Werror", "-Os",
+                "-Wl,-Ttext=0x10000,-e,testar", Path(__file__).with_suffix(".c"), "-o", elf])
+    check_call(["arm-none-eabi-objcopy", "-O", "binary", elf, binario])
+    simbolos = check_output(["arm-none-eabi-nm", elf], text=True)
+    inicio = next(int(l.split()[0], 16) for l in simbolos.splitlines() if l.endswith(" T testar"))
+    cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+    cpu.mem_map(0x10000, 0x10000)
+    cpu.mem_write(0x10000, binario.read_bytes())
+    cpu.reg_write(UC_ARM_REG_SP, 0x20000)
+    cpu.reg_write(UC_ARM_REG_LR, 0x1a001)
+    cpu.emu_start(inicio | 1, 0x1a000, timeout=30000000)
+    assert cpu.reg_read(UC_ARM_REG_PC) == 0x1a000, "Tempo excedido"
+    erro = cpu.reg_read(UC_ARM_REG_R0)
+    assert not erro, f"Falhou na linha {erro} de testes/logica.c"
+    print("ARM OK: 58.564 casos de movimento, sorteio, estados, vitorias e CPU.")

@@ -1,0 +1,5 @@
+.venv/
+.arm/
+arm-toolchain.zip
+fit3-toolkit/
+__pycache__/
